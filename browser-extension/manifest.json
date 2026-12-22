@@ -1,0 +1,39 @@
+{
+    "manifest_version": 3,
+    "name": "ISRO Browser Agent",
+    "version": "1.0.0",
+    "description": "Privacy-preserving lightweight browser agent for visual perception",
+
+    "permissions": [
+        "activeTab",
+        "scripting",
+        "tabs"
+    ],
+
+    "host_permissions": [
+        "<all_urls>"
+    ],
+
+    "action": {
+        "default_popup": "popup.html"
+    },
+
+    "background": {
+        "service_worker": "background.js"
+    },
+
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content.js"
+            ]
+        }
+    ],
+
+    "content_security_policy": {
+        "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+    }
+}

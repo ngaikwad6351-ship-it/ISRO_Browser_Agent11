@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ISRO Browser Agent</title>
+
+    <style>
+        body {
+            width: 360px;
+            font-family: Arial, sans-serif;
+            padding: 12px;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            cursor: pointer;
+        }
+
+        input {
+            width: 95%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+
+        .box {
+            border: 1px solid #ccc;
+            padding: 8px;
+            margin-top: 8px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        #screenshotPreview {
+            width: 100%;
+            margin-top: 8px;
+            display: none;
+        }
+
+        #piiDetection {
+            color: red;
+        }
+
+        #visualResults {
+            color: darkblue;
+        }
+
+        #agentStatus {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>🚀 ISRO Browser Agent</h2>
+
+    <!-- SCAN -->
+    <button id="scanPage">🔍 Scan Page</button>
+
+    <div id="scanStatus" class="box">
+        Ready to scan.
+    </div>
+
+
+    <!-- SCREENSHOT -->
+    <button id="captureScreenshot">
+        📸 Capture Screenshot
+        <button id="runOCR">🔤 Run Local OCR</button>
+
+<h3>📝 OCR Results</h3>
+<div id="ocrResults" class="box">
+    OCR not started.
+</div>
+    </button>
+
+    <div id="screenshotStatus" class="box">
+        Screenshot not captured.
+    </div>
+
+    <img id="screenshotPreview">
+
+
+    <!-- PII -->
+    <h3>🔐 PII Detection</h3>
+    <h3>🛡️ Privacy Dashboard</h3>
+<div id="privacyDashboard" class="box">
+    Privacy analysis will appear after scanning.
+</div>
+
+    <div id="piiDetection" class="box">
+        No PII detected.
+    </div>
+
+
+    <!-- ELEMENTS -->
+    <h3>📋 Detected Elements</h3>
+
+    <div id="detectedElements" class="box">
+        No elements scanned.
+    </div>
+
+
+    <!-- VISUAL AI -->
+    <h3>👁️ Visual AI</h3>
+
+    <div id="visualResults" class="box">
+        Visual AI not started.
+    </div>
+
+
+    <!-- AGENT -->
+    <h3>🤖 Agent Task</h3>
+
+    <input
+        type="text"
+        id="agentTask"
+        value="Click Login"
+        placeholder="Enter task"
+    >
+
+    <button id="runAgent">
+        ▶️ Run Agent
+    </button>
+
+    <div id="agentStatus" class="box">
+        Agent ready.
+    </div>
+
+
+    <!-- SCRIPTS -->
+    <script src="visual-ai.bundle.js"></script>
+    <script src="ocr.bundle.js"></script>
+    <script src="popup.js"></script>
+
+</body>
+</html>
